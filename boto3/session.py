@@ -80,6 +80,9 @@ class Session:
 
         if profile_name is not None:
             self._session.set_config_variable('profile', profile_name)
+        elif self._session.profile is not None:
+            # Use the botocore.session profile that was set
+            self._session.set_config_variable('profile', self._session.profile)
 
         credentials_kwargs = {
             "aws_access_key_id": aws_access_key_id,
